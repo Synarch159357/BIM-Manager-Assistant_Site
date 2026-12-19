@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BIM Manager Assistant – Audit, clean and fix Revit models</title>
+<meta name="claude:search" content="Landing page for BIM Manager Assistant, a Revit add-in that audits BIM models, cleans unused elements, produces health reports and fixes errors, all locally on the user's machine. Includes a feature list, a comparison with other Revit audit plugins, and pricing. Similar to Revit model checker and BIM health report tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eef1f4; --surface:#ffffff; --ink:#14202b; --muted:#566574; --line:#c9d2db;
+  --steel:#1f4e79; --steel-ink:#ffffff; --ok:#1d7a4d; --warn:#b85c00; --bad:#b3261e;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f171f; --surface:#17222d; --ink:#e8eef4; --muted:#9aabbb; --line:#2b3947;
+    --steel:#6fa8dc; --steel-ink:#0f171f; --ok:#5fd19a; --warn:#f0a35e; --bad:#ff8a80; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f171f; --surface:#17222d; --ink:#e8eef4; --muted:#9aabbb; --line:#2b3947;
+  --steel:#6fa8dc; --steel-ink:#0f171f; --ok:#5fd19a; --warn:#f0a35e; --bad:#ff8a80; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Archivo",system-ui,sans-serif;font-stretch:80%;line-height:1.1;margin:0}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+header{padding:1.25rem 0;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.brand{font:700 1.15rem "Archivo",sans-serif;font-stretch:80%}
+header a.btn{padding:.5rem 1rem}
+a{color:var(--steel)}
+.btn{display:inline-block;background:var(--steel);color:var(--steel-ink);text-decoration:none;font-weight:600;padding:.8rem 1.4rem;border-radius:4px;border:2px solid var(--steel)}
+.btn.ghost{background:transparent;color:var(--steel)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.hero{display:grid;gap:2.5rem;padding:3.5rem 0 4rem;grid-template-columns:1fr}
+.hero h1{font-size:clamp(2.4rem,7vw,4.2rem);font-weight:800;letter-spacing:-.01em}
+.hero p.lead{font-size:1.15rem;color:var(--muted);max-width:34rem;margin:1.2rem 0 1.8rem}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem}
+.note{font-size:.9rem;color:var(--muted);margin-top:1rem}
+.report{background:var(--surface);border:1px solid var(--line);border-radius:4px;overflow-x:auto}
+.report h3{font-size:1rem;padding:.8rem 1rem;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem}
+.report h3 span{color:var(--muted);font:500 .85rem "IBM Plex Sans",sans-serif}
+.report table{width:100%;border-collapse:collapse;font-size:.92rem}
+.report td{padding:.6rem 1rem;border-bottom:1px solid var(--line);vertical-align:top}
+.report tr:last-child td{border-bottom:0}
+.report td:last-child{text-align:right;white-space:nowrap;font-weight:600}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:700;margin-bottom:1.5rem}
+.features{display:grid;gap:0;grid-template-columns:1fr}
+.features div{padding:1.2rem 0 1.2rem 1.1rem;border-left:4px solid var(--steel);margin-bottom:1rem}
+.features h3{font-size:1.25rem;font-weight:700;margin-bottom:.3rem}
+.features p{margin:0;color:var(--muted);max-width:36rem}
+.scroll{overflow-x:auto}
+table.cmp{width:100%;min-width:38rem;border-collapse:collapse;background:var(--surface);border:1px solid var(--line)}
+.cmp th,.cmp td{padding:.7rem .8rem;border-bottom:1px solid var(--line);text-align:center;font-size:.92rem}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cmp thead th{font-weight:600;vertical-align:bottom}
+.cmp .us{background:color-mix(in srgb,var(--steel) 12%,var(--surface));font-weight:600}
+.fine{font-size:.85rem;color:var(--muted);margin-top:.8rem}
+.plans{display:grid;gap:1rem;grid-template-columns:1fr}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:1.5rem}
+.plan.pro{border:2px solid var(--steel)}
+.plan h3{font-size:1.3rem}
+.price{font:700 2rem "Archivo",sans-serif;font-stretch:80%;margin:.4rem 0 1rem}
+.price small{font:400 .9rem "IBM Plex Sans",sans-serif;color:var(--muted)}
+.plan ul{padding-left:1.1rem;margin:0 0 1.4rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.9rem}
+@media (min-width:52rem){
+  .hero{grid-template-columns:1.1fr 1fr;align-items:center}
+  .features{grid-template-columns:1fr 1fr;column-gap:3rem}
+  .plans{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">BIM Manager Assistant</div>
+  <a class="btn" href="mailto:hello@example.com?subject=BIM%20Manager%20Assistant%20trial">Get the free trial</a>
+</div></header>
+
+<main>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Audit, clean and fix your Revit model in one add-in.</h1>
+      <p class="lead">BIM Manager Assistant checks your model against your rules, finds what is slowing it down, and corrects errors in a click. It runs entirely on your machine: your models never leave it.</p>
+      <div class="cta">
+        <a class="btn" href="mailto:hello@example.com?subject=BIM%20Manager%20Assistant%20trial">Get the free trial</a>
+        <a class="btn ghost" href="#compare">See how it compares</a>
+      </div>
+      <p class="note">Add-in for Autodesk Revit. Works offline.</p>
+    </div>
+    <div class="report" role="img" aria-label="Example of an audit report with a score, issues and warnings">
+      <h3>Model audit <span>Example report</span></h3>
+      <table>
+        <tr><td>Required parameters filled</td><td class="ok">96%</td></tr>
+        <tr><td>Naming convention</td><td class="warn">12 issues</td></tr>
+        <tr><td>Views not placed on sheets</td><td class="warn">48 found</td></tr>
+        <tr><td>Unused families and types</td><td class="warn">210 found</td></tr>
+        <tr><td>Imported CAD files</td><td class="bad">7 found</td></tr>
+        <tr><td>Revit warnings</td><td class="bad">134</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<section><div class="wrap">
+  <h2>What it does</h2>
+  <div class="features">
+    <div><h3>Check against your rules</h3><p>Run rule-based checks on parameters, naming, levels and views. Use the built-in sets or define your own.</p></div>
+    <div><h3>Clean unused elements</h3><p>Find unused views, families, types, filters and CAD imports. Preview them, then delete only what you choose.</p></div>
+    <div><h3>Health report</h3><p>Get a clear report with issues sorted by severity, ready to share with the project team or the client.</p></div>
+    <div><h3>Fix in one click</h3><p>Do not just list problems: correct the ones that can be corrected automatically and keep a log of every change.</p></div>
+  </div>
+</div></section>
+
+<section id="compare"><div class="wrap">
+  <h2>One tool instead of four</h2>
+  <div class="scroll">
+  <table class="cmp">
+    <thead><tr>
+      <th></th><th class="us">BIM Manager Assistant</th><th>Model Rule Checker</th><th>Autodesk Model Review</th><th>BIM Health Report</th><th>Audit Model Tool</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>Rule-based checks</td><td class="us">✓</td><td>✓</td><td>✓</td><td>Basic</td><td>—</td></tr>
+      <tr><td>Health report</td><td class="us">✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Automatic correction</td><td class="us">✓</td><td>—</td><td>✓</td><td>—</td><td>—</td></tr>
+      <tr><td>Unused element cleanup</td><td class="us">✓</td><td>—</td><td>—</td><td>—</td><td>✓</td></tr>
+      <tr><td>Runs fully offline</td><td class="us">✓</td><td colspan="4">Not stated by the vendors</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="fine">Comparison based on the public descriptions of each tool in December 2026. Features may change.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Pricing</h2>
+  <div class="plans">
+    <div class="plan"><h3>Free</h3><div class="price">$0</div>
+      <ul><li>Basic model audit</li><li>Summary report</li></ul>
+      <a class="btn ghost" href="mailto:hello@example.com?subject=BIM%20Manager%20Assistant%20free">Download free</a></div>
+    <div class="plan pro"><h3>Pro</h3><div class="price">$129 <small>per seat, per year</small></div>
+      <ul><li>All checks, cleanup and fixes</li><li>Custom rule sets</li><li>Full reports</li><li>14-day free trial</li></ul>
+      <a class="btn" href="mailto:hello@example.com?subject=BIM%20Manager%20Assistant%20Pro%20trial">Start the 14-day trial</a></div>
+    <div class="plan"><h3>Team</h3><div class="price">Volume pricing</div>
+      <ul><li>Several seats, lower price per seat</li><li>Shared rule sets</li></ul>
+      <a class="btn ghost" href="mailto:hello@example.com?subject=BIM%20Manager%20Assistant%20Team">Contact us</a></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">BIM Manager Assistant is an independent add-in. Autodesk and Revit are trademarks of Autodesk, Inc.</div></footer>
+</body>
+</html>
